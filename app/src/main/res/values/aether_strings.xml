@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aether_accessibility_desc">Keeps Aether AOD running in the background and lets it lock the screen after the always-on display closes. It does not read your screen.</string>
+</resources>
