@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalTime
 import kotlin.math.abs
 import kotlin.math.sqrt
-
+private const val TYPE_PICK_UP_GESTURE = 25
 class AodForegroundService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val handler = Handler(Looper.getMainLooper())
@@ -166,7 +166,7 @@ class AodForegroundService : Service() {
         if (raiseOn) return
         val sm = getSystemService(SensorManager::class.java)
         sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { sm.registerListener(accel, it, SensorManager.SENSOR_DELAY_NORMAL) }
-        pickup = sm.getDefaultSensor(Sensor.TYPE_PICK_UP_GESTURE, true) ?: sm.getDefaultSensor(Sensor.TYPE_PICK_UP_GESTURE)
+        pickup = sm.getDefaultSensor(TYPE_PICK_UP_GESTURE, true) ?: sm.getDefaultSensor(TYPE_PICK_UP_GESTURE)
         armPickup()
         wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "aether:raise").apply { acquire() }
         raiseOn = true
